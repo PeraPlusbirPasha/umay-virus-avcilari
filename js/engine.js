@@ -339,6 +339,12 @@ const Player = {
     const sx = Math.round(this.x - camX - 3);
     const sy = Math.round(this.y - camY - 2);
 
+    // hafif 2D zemin gölgesi (karakteri arka plandan ayırır)
+    if (this.onGround) {
+      ctx.fillStyle = 'rgba(0,0,0,0.32)';
+      ctx.fillRect(sx + 3, sy + 15, 10, 2);
+    }
+
     // hoverboard
     if (this.hover > 0) {
       const b = Sprites.board;

@@ -128,8 +128,12 @@ class Enemy {
     if (this.dead) return;
     const f = this.frames[Math.floor(this.animT / 12) % this.frames.length];
     const x = Math.round(this.x - camX - 1), y = Math.round(this.y - camY - 2);
+    // hafif 2D zemin gölgesi
+    if (this.type !== 'flyer') {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(x + 2, y + this.h + 1, this.w - 2, 2);
+    }
     ctx.save();
-    if (this.flash > 0) ctx.filter = 'brightness(3)';
     if (this.dir > 0) {
       // sprite'lar sola bakıyor; sağa döndürmek için geçici döndürme
       ctx.translate(x + this.w, y);
@@ -137,6 +141,12 @@ class Enemy {
       ctx.drawImage(f, 0, 0);
     } else {
       ctx.drawImage(f, x, y);
+    }
+    if (this.flash > 0) {
+      ctx.globalAlpha = 0.65;
+      ctx.fillStyle = '#ffffff';
+      if (this.dir > 0) ctx.fillRect(0, 0, this.w, this.h + 2);
+      else ctx.fillRect(x, y, this.w, this.h + 2);
     }
     ctx.restore();
   }
@@ -297,14 +307,24 @@ class Boss {
     if (this.dead) return;
     const f = this.frames[Math.floor(this.animT / 10) % this.frames.length];
     const x = Math.round(this.x - camX), y = Math.round(this.y - camY);
+    // hafif 2D zemin gölgesi
+    if (this.kind !== 'flyer') {
+      ctx.fillStyle = 'rgba(0,0,0,0.34)';
+      ctx.fillRect(x + 4, y + this.h - 1, this.w - 8, 3);
+    }
     ctx.save();
-    if (this.flash > 0) ctx.filter = 'brightness(3)';
     if (this.dir > 0) {
       ctx.translate(x + this.w, y);
       ctx.scale(-1, 1);
       ctx.drawImage(f, 0, 0, this.w, this.h);
     } else {
       ctx.drawImage(f, x, y, this.w, this.h);
+    }
+    if (this.flash > 0) {
+      ctx.globalAlpha = 0.55;
+      ctx.fillStyle = '#ffffff';
+      if (this.dir > 0) ctx.fillRect(0, 0, this.w, this.h);
+      else ctx.fillRect(x, y, this.w, this.h);
     }
     ctx.restore();
     // taç

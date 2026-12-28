@@ -72,7 +72,21 @@ function loadLevel(idx) {
   Game.levelStartScore = Game.score;
 }
 
+function resetTouchInput() {
+  Input.touch.left = false;
+  Input.touch.right = false;
+  Input.touch.jump = false;
+  Input.touch.fire = false;
+  Input.prevJump = false;
+  Input.prevFire = false;
+  Input.jumpPressed = false;
+  Input.firePressed = false;
+  Input.jumpReleased = false;
+  Game._botJump = 0;
+}
+
 function startLevel(idx) {
+  resetTouchInput();
   loadLevel(idx);
   Game.state = 'story';
   const cfg = LEVELS[idx];
@@ -89,6 +103,7 @@ function startLevel(idx) {
 }
 
 function beginPlay() {
+  resetTouchInput();
   Game.state = 'play';
   UI.show(null);
   AudioSys.music(Game.level.theme);
